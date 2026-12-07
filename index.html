@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hedzEzSe0Uirf8B3Q1HhA/ZoYHccXj+pbo9WVtnIusM=' 'sha256-yhqraP45dytNIukc8QhQSSdFax35Vr1AfFQWupgUaHk='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADAR · Competencias y turismo en Tenerife</title>
+<meta name="description" content="RADAR conecta lo que saben los jóvenes, lo que piden las empresas y lo que se enseña en Tenerife.">
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  document.documentElement.classList.add('js'); // CSS fallbacks below apply only without JS
+  // Motion is opt-in: without JS or with reduced motion, everything renders in its final state.
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion');
+  }
+</script>
+<style>
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* pumice and lichen: the light terraces */
+  --stone: oklch(0.948 0.007 165);
+  --paper: oklch(0.985 0.004 165);
+  --ink: oklch(0.23 0.012 60);
+  --ink-soft: oklch(0.42 0.014 70);
+  --rule: oklch(0.78 0.01 120);
+  /* basalt: the inside of RADAR */
+  --basalt: oklch(0.205 0.01 55);
+  --basalt-2: oklch(0.255 0.012 55);
+  --basalt-3: oklch(0.305 0.013 55);
+  --on-basalt: oklch(0.945 0.006 165);
+  --on-basalt-soft: oklch(0.78 0.012 100);
+  /* one accent: everything RADAR does */
+  --green: oklch(0.50 0.14 150);
+  --green-lit: oklch(0.80 0.15 145);
+
+  --wrap: 75rem;
+  --gutter: clamp(1.25rem, 0.6rem + 3.2vw, 3rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.55;
+  font-stretch: 100%;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-x: clip;
+}
+::selection { background: var(--green); color: var(--paper); }
+.dark ::selection { background: var(--green-lit); color: var(--basalt); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+.dark :focus-visible { outline-color: var(--green-lit); }
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+.display {
+  font-stretch: 112%;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.lead { max-width: 38ch; text-wrap: pretty; color: var(--ink-soft); font-size: 1.0625em; }
+.dark .lead { color: var(--on-basalt-soft); }
+.does { color: var(--green); }
+.dark .does { color: var(--green-lit); }
+.note {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: flex; gap: 0.6rem; align-items: baseline;
+}
+.note::before {
+  content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%;
+  background: var(--green); translate: 0 0.05rem;
+}
+.dark .note::before { background: var(--green-lit); }
+.source { font-size: 0.875rem; color: var(--ink-soft); }
+.dark .source { color: var(--on-basalt-soft); }
+h2[tabindex]:focus:not(:focus-visible) { outline: none; }
+h2[tabindex] { scroll-margin-top: 1.5rem; }
+.sec-h { font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); max-width: 18ch; }
+section .lead { margin-top: 1.25rem; max-width: 44ch; }
+.hero .lead { margin-top: 0; max-width: 38ch; }
+
+/* ---------- 0 · masthead ---------- */
+.mast { padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+.mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem; }
+.mark {
+  font-stretch: 125%; font-weight: 850; letter-spacing: 0.04em;
+  font-size: 1.375rem; line-height: 1;
+}
+.mast p { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.4; max-width: 46ch; }
+
+/* ---------- 1 · inicio ---------- */
+.hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+.hero-head { display: grid; gap: 1.5rem; }
+.hero h1 { font-size: clamp(1.875rem, 1.05rem + 3.7vw, 4.25rem); max-width: 19ch; }
+@media (max-width: 39.99rem) { .hero h1 { font-stretch: 100%; letter-spacing: -0.02em; } }
+@media (min-width: 60rem) {
+  .hero-head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; gap: 3rem; }
+  .hero .lead { padding-bottom: 0.4rem; }
+}
+
+/* flow graphics: HTML nodes, SVG wires computed from their real positions */
+.flow { position: relative; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wires path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wires .in { stroke: var(--ink); stroke-opacity: 0.55; }
+.wires .out { stroke: var(--green); stroke-width: 2.5; }
+.wires .back { stroke: var(--green); stroke-width: 3.5; }
+.dark .wires .out, .dark .wires .in { stroke: var(--green-lit); stroke-opacity: 1; }
+.dark .wires .rail { stroke: var(--green-lit); stroke-width: 3; }
+.wires circle { fill: var(--green); }
+.dark .wires circle { fill: var(--green-lit); }
+.converge .wires, .path .wires { z-index: 2; }
+.wires circle.hollow { fill: var(--stone); stroke: var(--ink); stroke-width: 2; }
+
+.system {
+  margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2.5rem;
+}
+.node-list { display: grid; gap: 0.625rem; position: relative; z-index: 1; }
+/* portrait: sources as 2x2 with a channel between the columns for the wires */
+.sources { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.75rem; }
+.results { width: 86%; justify-self: end; }
+.node {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-weight: 650;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.results .node {
+  border-color: var(--green); color: var(--ink); box-shadow: inset 0 0 0 1px var(--green);
+  border-radius: 0.875rem; text-align: left; padding: 0.6rem 1rem 0.7rem;
+}
+.results .node span { display: block; margin-top: 0.15rem; font-weight: 500; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.3; }
+.core {
+  position: relative; z-index: 1;
+  background: var(--basalt);
+  color: var(--on-basalt);
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.5rem 1.4rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.core .mark { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+.esco {
+  border: 2px solid var(--green-lit); color: var(--green-lit);
+  border-radius: 999px; padding: 0.4rem 1rem;
+  font-weight: 700; font-stretch: 112%; letter-spacing: 0.04em; font-size: 1rem;
+}
+@media (min-width: 60rem) {
+  .system {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+    column-gap: clamp(4rem, 8vw, 9rem);
+    align-items: center;
+  }
+  .sources, .results { width: auto; justify-self: stretch; grid-template-columns: minmax(0, 1fr); }
+  .sources .node { text-align: left; }
+  .core { flex-direction: column; justify-content: center; padding: 2.75rem 1.5rem; gap: 1.25rem; text-align: center; }
+}
+
+/* the stations: four rising steps */
+.stations {
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch; gap: 0.375rem;
+}
+.stations > * {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem;
+  min-height: 5rem;
+  padding: 0.75rem 0.7rem 0.7rem;
+  border-top: 3px solid var(--ink);
+  background: color-mix(in oklch, var(--ink) calc(5% + var(--i) * 2.5%), var(--stone));
+  color: var(--ink); text-decoration: none;
+  font-weight: 700; font-size: 1.0625rem; line-height: 1.15;
+  border-radius: 0 0 0.5rem 0.5rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.stations a:hover { border-top-color: var(--green); background: color-mix(in oklch, var(--green) 14%, var(--stone)); }
+.stations svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 2.25; }
+@media (max-width: 22rem) { .stations > * { font-size: 0.9375rem; padding-inline: 0.5rem; } }
+@media (min-width: 40rem) {
+  .stations > * { font-size: 1.25rem; min-height: 5.5rem; padding: 0.9rem 1rem 0.85rem; }
+}
+
+/* ---------- 2 · entra ---------- */
+.entra { padding-block: clamp(4rem, 2.5rem + 5vw, 7rem) 0; border-top: 1px solid var(--rule); }
+.entra h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); max-width: 16ch; }
+/* the four sources as data columns: a heavy top rule, the fields as plain rows */
+.cards {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  display: grid; gap: 2rem 2.5rem;
+}
+@media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
+.card { border-top: 3px solid var(--ink); padding-top: 0.9rem; }
+.card h3 {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 1.25rem; font-stretch: 108%; font-weight: 720; letter-spacing: -0.01em; line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+.card h3::before {
+  content: ""; flex: none; width: 0.75rem; height: 0.75rem; border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+.fields li {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.0625rem; line-height: 1.35; text-wrap: pretty;
+}
+.fields li:last-child { border-bottom: 0; }
+.fields li:has(+ .and) { border-bottom: 0; }
+.fields .and { color: var(--ink-soft); padding-top: 0; }
+.fields .live { color: var(--green); font-weight: 650; }
+.entra .note { margin-top: 2rem; }
+
+/* light to dark: the terraces step down (and back up after the inside of RADAR) */
+.terrace-edge {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  align-items: end; height: clamp(3.5rem, 2rem + 5vw, 7rem);
+  margin-top: clamp(2rem, 1rem + 3vw, 4rem);
+}
+.terrace-edge i { display: block; background: var(--basalt); height: calc(var(--i) * 25%); transform-origin: bottom; }
+.terrace-edge.up { align-items: start; margin-top: 0; }
+.terrace-edge.up i { transform-origin: top; }
+
+/* ---------- 3 · se traduce ---------- */
+.dark { background: var(--basalt); color: var(--on-basalt); color-scheme: dark; }
+.traduce { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(4rem, 3rem + 4vw, 7rem); }
+.converge {
+  margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 3rem;
+}
+.says { display: grid; gap: 0.75rem; width: 78%; position: relative; z-index: 1; }
+.say {
+  background: var(--basalt-2);
+  border: 1px solid var(--basalt-3);
+  border-radius: 1rem;
+  padding: 1.1rem 1.2rem 1.25rem;
+}
+.say p:first-child { font-size: 0.9375rem; color: var(--on-basalt-soft); font-weight: 600; }
+.say blockquote { margin-top: 0.35rem; font-size: 1.3125rem; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+.say mark {
+  background: none; color: inherit;
+  text-decoration: underline; text-decoration-color: var(--green-lit);
+  text-decoration-thickness: 3px; text-underline-offset: 0.22em;
+}
+.term {
+  position: relative; z-index: 1;
+  border: 2px solid var(--green-lit);
+  border-radius: 1.25rem;
+  padding: 1.4rem 1.4rem 1.5rem;
+  background: var(--basalt);
+}
+.term p:first-child { font-weight: 700; font-stretch: 112%; letter-spacing: 0.04em; color: var(--green-lit); font-size: 1rem; }
+.term p:last-child {
+  margin-top: 0.4rem;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  font-stretch: 112%; font-weight: 780; letter-spacing: -0.025em; line-height: 1.02;
+  color: var(--green-lit);
+}
+@media (min-width: 60rem) {
+  .converge { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(5rem, 10vw, 10rem); align-items: center; }
+  .says { width: auto; }
+  .say blockquote { font-size: 1.625rem; }
+  .say p:first-child { font-size: 1rem; }
+}
+.figures {
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  display: grid; gap: 0;
+  border-top: 1px solid var(--basalt-3);
+}
+.figures li {
+  display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  padding-block: 1.1rem; border-bottom: 1px solid var(--basalt-3);
+}
+.figures strong {
+  font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+  font-stretch: 125%; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+}
+.figures span { font-size: 1.125rem; color: var(--on-basalt-soft); font-weight: 600; }
+@media (min-width: 52rem) {
+  .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--basalt-3); }
+  .figures li { flex-direction: column; gap: 0.6rem; border-bottom: 0; padding: 1.5rem 1.5rem 1.5rem 0; }
+  .figures li + li { border-left: 1px solid var(--basalt-3); padding-left: 1.5rem; }
+}
+.traduce .source { margin-top: 1rem; }
+
+/* ---------- 4 · se conecta ---------- */
+.conecta { padding-block: clamp(4rem, 3rem + 4vw, 7rem) clamp(4.5rem, 3rem + 5vw, 8rem); border-top: 1px solid var(--basalt-3); }
+/* five criteria: a plain spec list, not buttons and not a sequence */
+.criteria { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; max-width: 56rem; }
+.criteria li { display: flex; align-items: center; gap: 0.55rem; font-weight: 650; font-size: 1.125rem; line-height: 1.25; }
+.criteria li::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--green-lit); }
+
+/* the path: DOM order is reading order on every width */
+.path {
+  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-left: 2.25rem;
+}
+.step {
+  position: relative; z-index: 1;
+  background: var(--basalt-2);
+  border: 1px solid var(--basalt-3);
+  border-top: 3px solid var(--on-basalt-soft);
+  border-radius: 0 0 0.75rem 0.75rem;
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex; flex-direction: column;
+}
+.step .tag { font-size: 0.9375rem; font-weight: 700; color: var(--on-basalt-soft); letter-spacing: 0.01em; }
+.step h3 { margin-top: 0.3rem; font-size: 1.3125rem; line-height: 1.2; font-weight: 700; font-stretch: 104%; text-wrap: balance; }
+.step .count { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--on-basalt-soft); }
+.step.has { border-top-color: var(--green-lit); }
+.step.has .tag, .step.learn .tag { color: var(--green-lit); font-weight: 800; font-stretch: 112%; font-size: 1.125rem; letter-spacing: -0.01em; }
+.step.learn { border-top-color: var(--green-lit); }
+.step.goal { border-top-color: var(--green-lit); background: var(--basalt-3); }
+.ic { width: 1.25rem; height: 1.25rem; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the footing: two parts, plain rows */
+.parts { margin-top: 0.5rem; }
+.parts li { padding-block: 0.7rem 0.75rem; border-top: 1px solid var(--basalt-3); }
+.parts li:first-child { border-top: 0; padding-top: 0.35rem; }
+.parts h4 { font-size: 1.0625rem; font-weight: 750; line-height: 1.25; }
+.parts p { margin-top: 0.25rem; font-size: 1rem; line-height: 1.4; color: var(--on-basalt); text-wrap: pretty; }
+
+.step.learn .intro { margin-top: 0.35rem; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+.learns { margin-top: 0.6rem; }
+.learns li { padding-block: 0.6rem 0.65rem; border-top: 1px solid var(--basalt-3); }
+.learns h4 { font-size: 1.125rem; line-height: 1.2; font-weight: 700; text-wrap: balance; display: flex; gap: 0.5rem; align-items: baseline; }
+.learns h4 .ic, .legend .ic { color: var(--green-lit); translate: 0 0.2rem; }
+.step.learn .legend { margin-top: 0.35rem; font-size: 0.9375rem; color: var(--on-basalt-soft); display: flex; gap: 0.5rem; align-items: baseline; }
+
+/* the bus trip belongs to the position only: large, on its own */
+.trip {
+  margin-top: 1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1.5px solid var(--green-lit);
+  border-radius: 0.6rem;
+  display: flex; gap: 0.75rem; align-items: center;
+  font-size: 1.125rem; font-weight: 650; line-height: 1.3;
+}
+.trip .ic { width: 2.25rem; height: 2.25rem; color: var(--green-lit); stroke-width: 1.5; }
+
+@media (min-width: 64rem) {
+  .path {
+    --rise: 4.25rem;
+    padding-left: 0;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 1.05fr);
+    gap: 0;
+    align-items: stretch;
+  }
+  /* tops rise by exactly one --rise per step, whatever the content height */
+  .path .step { margin-top: calc((3 - var(--i)) * var(--rise)); border-radius: 0; padding-inline: 1.1rem; }
+  .path .step + .step { border-left: 0; }
+  .path .step h3 { font-size: clamp(1.125rem, 0.6rem + 0.75vw, 1.3125rem); }
+}
+.closing {
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+  max-width: 34ch;
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.3; font-weight: 600; text-wrap: pretty;
+}
+.closing strong { color: var(--green-lit); font-weight: 750; }
+.bridge {
+  margin-top: 1.75rem; max-width: 46ch;
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  font-size: 1.125rem; line-height: 1.45; color: var(--on-basalt-soft); text-wrap: pretty;
+}
+.bridge .ic { margin-top: 0.15rem; color: var(--green-lit); stroke-width: 2.25; }
+
+/* ---------- 5 · vuelve ---------- */
+.vuelve { padding-block: 0 clamp(4rem, 3rem + 4vw, 7rem); }
+.vuelve .wrap { padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+.cycle {
+  margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem;
+  padding-left: 3.75rem;
+  position: relative;
+}
+/* without JS: a drawn rail and a return bracket, so the loop still closes */
+html:not(.js) .cycle::before { content: ""; position: absolute; left: 2.25rem; top: 1.6rem; bottom: 3rem; border-left: 2.25px solid var(--ink); }
+html:not(.js) .cycle::after { content: ""; position: absolute; left: 0.5rem; width: 3rem; top: 1.6rem; bottom: 3rem; border: 3.5px solid var(--green); border-right: 0; border-radius: 0.9rem 0 0 0.9rem; }
+.station {
+  position: relative; z-index: 1;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.875rem;
+  padding: 0.95rem 1.1rem 1.05rem;
+}
+.station h3 { font-size: 1.1875rem; font-weight: 720; font-stretch: 106%; line-height: 1.2; }
+.station p { margin-top: 0.3rem; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); text-wrap: pretty; }
+.station.acts { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.station.acts h3 { color: var(--green); }
+.cycle .wires .in { stroke-opacity: 1; stroke-width: 2.25; }
+@media (min-width: 60rem) {
+  .cycle {
+    padding-left: 0; max-width: 64rem; margin-inline: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.5rem; row-gap: 2rem; align-items: center;
+  }
+  .cycle .c1 { grid-area: 1 / 2; }
+  .cycle .c2 { grid-area: 2 / 3; }
+  .cycle .c3 { grid-area: 3 / 2; }
+  .cycle .c4 { grid-area: 2 / 1; }
+  html:not(.js) .cycle::before { left: 16%; right: 16%; top: 14%; bottom: 14%; border: 2.25px solid var(--ink); border-radius: 50%; }
+  html:not(.js) .cycle::after { content: none; }
+}
+
+.signals {
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  display: grid; gap: 1.75rem 3rem;
+}
+@media (min-width: 48rem) { .signals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.signals li { border-top: 3px solid var(--ink); padding-top: 0.9rem; }
+.signals h3 { font-size: 1.25rem; font-stretch: 108%; font-weight: 720; letter-spacing: -0.01em; line-height: 1.15; }
+.signals p { margin-top: 0.3rem; font-size: 1.0625rem; line-height: 1.4; color: var(--ink-soft); text-wrap: pretty; }
+
+.questions-h { margin-top: clamp(3.5rem, 2.5rem + 4vw, 5.5rem); font-size: 1.25rem; font-weight: 720; font-stretch: 108%; }
+.questions {
+  margin-top: 1rem;
+  display: grid; gap: 0;
+  border-top: 1px solid var(--rule);
+}
+.questions li {
+  padding-block: 1rem; border-bottom: 1px solid var(--rule);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@media (min-width: 48rem) {
+  .questions { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+}
+
+/* ---------- 6 · qué recibe cada uno ---------- */
+.recibe { padding-block: clamp(4rem, 2.5rem + 5vw, 7rem); border-top: 1px solid var(--rule); }
+.gains {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  display: grid; gap: 2.5rem 3rem;
+}
+@media (min-width: 52rem) {
+  .gains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gains .wide { grid-column: 1 / -1; }
+}
+.gain { border-top: 3px solid var(--ink); padding-top: 0.9rem; }
+.gain h3 {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 1.375rem; font-stretch: 108%; font-weight: 740; letter-spacing: -0.01em; line-height: 1.15;
+}
+.gain h3::before { content: ""; flex: none; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--green); }
+.gain > p { margin-top: 0.5rem; max-width: 52ch; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+.gain .big { font-weight: 800; font-stretch: 112%; color: var(--green); }
+.gain.ull { border-top-color: var(--green); }
+
+/* three speeds: a small staircase */
+.speeds { margin-top: 1.5rem; display: grid; gap: 1.25rem; }
+.speed { display: grid; gap: 0.6rem; }
+.speed .bar { display: block; height: 0.6rem; width: calc(var(--i) * 33.333%); background: var(--green); border-radius: 0.15rem; transform-origin: left; }
+.speed h4 { font-size: 1.125rem; font-weight: 750; line-height: 1.2; }
+.speed p { margin-top: 0.2rem; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+.speed p span { display: block; margin-top: 0.35rem; color: var(--ink-soft); font-size: 1rem; }
+@media (min-width: 52rem) {
+  .speeds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: start; }
+  .speed { gap: 0; }
+  .speed .bar { width: calc(var(--i) * 33.333% - 1.25rem); }
+  .speed .txt { padding: 0.9rem 1.5rem 0 0; }
+  .speed + .speed .txt { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+}
+.recibe .source { margin-top: 2.5rem; }
+
+/* ---------- 7 · base ---------- */
+.basesec { padding-block: clamp(4rem, 2.5rem + 5vw, 7rem) 0; border-top: 1px solid var(--rule); }
+.pieces { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); border-top: 3px solid var(--ink); }
+.pieces li {
+  display: grid; gap: 0.15rem 2rem;
+  padding-block: 1rem 1.05rem; border-bottom: 1px solid var(--rule);
+  font-size: 1.0625rem; line-height: 1.4;
+}
+.pieces strong { font-size: 1.25rem; font-weight: 720; font-stretch: 106%; line-height: 1.25; }
+.pieces span { color: var(--ink-soft); text-wrap: pretty; }
+@media (min-width: 52rem) {
+  .pieces li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; }
+}
+.reach {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem); max-width: 30ch;
+  font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); font-weight: 700; font-stretch: 108%;
+  line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance;
+}
+
+/* ---------- 8 · cierre ---------- */
+.cierre { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(4rem, 3rem + 4vw, 7rem); }
+.cierre .lead { max-width: 40ch; }
+.cta {
+  margin-top: 2rem;
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: var(--green-lit); color: var(--basalt);
+  font-weight: 750; font-size: 1.1875rem; font-stretch: 106%; text-decoration: none;
+  padding: 1rem 1.6rem 1.05rem; border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.cta:hover { background: oklch(0.87 0.13 145); }
+.cta .ic { stroke-width: 2.25; }
+@media (min-width: 60rem) {
+  .cierre-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 4rem; align-items: end; }
+  .cierre-act .cta { margin-top: 0; }
+  .cierre-act .sender { margin-top: 2rem; }
+}
+.sender { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: 1.25rem; border-top: 1px solid var(--basalt-3); font-size: 0.9375rem; color: var(--on-basalt-soft); max-width: 60ch; }
+.mail { margin-top: 1rem; font-size: 1rem; color: var(--on-basalt-soft); }
+.mail a { color: var(--on-basalt); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.sender strong { color: var(--on-basalt); font-weight: 700; }
+
+/* ---------- motion (opt-in, see head script) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .motion .wires path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease-out); transition-delay: calc(var(--d, 0) * 110ms + 150ms); }
+  .motion [data-flow].is-in .wires path { stroke-dashoffset: 0; }
+  .motion .wires circle { opacity: 0; transition: opacity 0.4s; transition-delay: calc(var(--d, 0) * 110ms + 700ms); }
+  .motion [data-flow].is-in .wires circle { opacity: 1; }
+
+  .motion .rise { opacity: 0; translate: 0 1.25rem; transition: opacity 0.7s var(--ease-out), translate 0.9s var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
+  .motion .rise.is-in { opacity: 1; translate: 0 0; }
+
+  .motion .terrace-edge i { scale: 1 0; transition: scale 0.9s var(--ease-out); transition-delay: calc(var(--i) * 110ms); }
+  .motion .terrace-edge.is-in i { scale: 1 1; }
+
+  /* the three phrasings drift toward the term, the term settles last */
+  .motion .say { opacity: 0; translate: -1.5rem 0; transition: opacity 0.6s var(--ease-out), translate 1s var(--ease-out); transition-delay: calc(var(--d) * 160ms); }
+  .motion .is-in .say { opacity: 1; translate: 0 0; }
+  .motion .say mark { text-decoration-color: transparent; transition: text-decoration-color 0.5s; transition-delay: calc(var(--d) * 160ms + 900ms); }
+  .motion .is-in .say mark { text-decoration-color: var(--green-lit); }
+  .motion .term { opacity: 0; scale: 0.96; transition: opacity 0.6s var(--ease-out), scale 0.8s var(--ease-out); transition-delay: 1.25s; }
+  .motion .is-in .term { opacity: 1; scale: 1; }
+
+  /* the path builds in reading order */
+  .motion .path > .step { opacity: 0; translate: 0 1rem; transition: opacity 0.6s var(--ease-out), translate 0.8s var(--ease-out); transition-delay: calc(var(--o) * 260ms); }
+  .motion .path.is-in > .step { opacity: 1; translate: 0 0; }
+  .motion .path .wires path { transition-duration: 2.2s; transition-delay: 500ms; transition-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+
+  /* the loop: stations appear in turn, the return arc draws last */
+  .motion .cycle .station { opacity: 0; transition: opacity 0.6s var(--ease-out); transition-delay: calc(var(--o) * 220ms); }
+  .motion .cycle.is-in .station { opacity: 1; }
+  .motion .cycle .wires path.back { transition-duration: 1.4s; transition-delay: 1.3s; }
+
+  .motion .speeds .bar { scale: 0 1; transition: scale 0.9s var(--ease-out); transition-delay: calc(var(--i) * 200ms); }
+  .motion .speeds.is-in .bar { scale: 1 1; }
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <span class="mark">RADAR</span>
+    <p>Proyecto ganador del Reto 2 de la Next Gen Challenge, planteado por Turismo de Tenerife</p>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Inicio -->
+  <section class="hero" aria-labelledby="t-inicio">
+    <div class="wrap">
+      <div class="hero-head">
+        <h1 id="t-inicio" class="display">RADAR <span class="does">conecta</span> lo que saben los jóvenes, lo que piden las empresas y lo que se enseña en Tenerife.</h1>
+        <p class="lead">Es un sistema de datos para el turismo de la isla. A cada joven le muestra su siguiente escalón profesional. Con los datos reales de competencias que reúne en su uso diario, la ULL y la FP mejoran su oferta formativa: crean cursos cortos, ajustan módulos y actualizan planes de estudio.</p>
+      </div>
+
+      <figure class="flow system" data-flow="system" aria-label="Cuatro fuentes entran en RADAR, que las traduce con ESCO y devuelve cuatro resultados.">
+        <svg class="wires" aria-hidden="true"></svg>
+        <ul class="node-list sources">
+          <li class="node" data-src>Jóvenes</li>
+          <li class="node" data-src>Empresas</li>
+          <li class="node" data-src>Formación</li>
+          <li class="node" data-src>Isla</li>
+        </ul>
+        <div class="core" data-core>
+          <span class="mark">RADAR</span>
+          <span class="esco">ESCO</span>
+        </div>
+        <ul class="node-list results">
+          <li class="node" data-out>Joven <span>su siguiente escalón</span></li>
+          <li class="node" data-out>Empresa <span>candidatos que encajan por competencias</span></li>
+          <li class="node" data-out>ULL y FP <span>datos reales de competencias para mejorar la formación</span></li>
+          <li class="node" data-out>Turismo de Tenerife <span>datos propios, cada trimestre</span></li>
+        </ul>
+      </figure>
+
+      <nav class="stations" aria-label="Recorrido">
+        <a href="#t-entra" style="--i:0">Entra <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a href="#t-traduce" style="--i:1">Se traduce <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a href="#t-conecta" style="--i:2">Se conecta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a href="#t-vuelve" style="--i:3">Vuelve <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2 · Entra -->
+  <section class="entra" id="entra" aria-labelledby="t-entra">
+    <div class="wrap">
+      <h2 id="t-entra" tabindex="-1" class="display rise">Cuatro fuentes. Datos concretos.</h2>
+      <div class="cards">
+        <article class="card rise" style="--d:1">
+          <h3>El joven aporta</h3>
+          <ul class="fields">
+            <li>experiencia y puestos anteriores</li>
+            <li>competencias, que confirma una a una</li>
+            <li>idiomas</li>
+            <li>intereses</li>
+            <li>la zona donde vive</li>
+            <li>las condiciones que busca: jornada, turnos, contrato</li>
+          </ul>
+        </article>
+        <article class="card rise" style="--d:2">
+          <h3>La empresa aporta</h3>
+          <ul class="fields">
+            <li>sus puestos abiertos</li>
+            <li>las competencias que pide cada puesto</li>
+            <li>las condiciones: sueldo, jornada, contrato</li>
+            <li>sus escalones de carrera internos</li>
+          </ul>
+        </article>
+        <article class="card rise" style="--d:3">
+          <h3>La formación aporta</h3>
+          <ul class="fields">
+            <li>los cursos cortos y las microcredenciales</li>
+            <li>los títulos de FP</li>
+            <li>el Grado en Turismo de la ULL</li>
+            <li class="and">y las competencias que enseña cada uno</li>
+          </ul>
+        </article>
+        <article class="card rise" style="--d:4">
+          <h3>La isla aporta</h3>
+          <ul class="fields">
+            <li>los horarios de TITSA, en datos abiertos</li>
+            <li>la duración real del trayecto, a la hora de cada turno</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note rise" style="--d:5">RADAR guarda la zona, no la dirección.</p>
+    </div>
+    <div class="terrace-edge" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+  </section>
+
+  <!-- 3 · Se traduce -->
+  <section class="dark traduce" id="se-traduce" aria-labelledby="t-traduce">
+    <div class="wrap">
+      <h2 id="t-traduce" tabindex="-1" class="display sec-h">Todo <span class="does">se traduce</span> a un mismo idioma: ESCO.</h2>
+      <p class="lead">Una oferta, un currículum y un plan de estudios nombran lo mismo con palabras distintas. RADAR lo traduce todo a ESCO, la clasificación europea de ocupaciones y competencias. Así se puede comparar todo con todo.</p>
+
+      <figure class="flow converge" data-flow="converge" aria-label="Tres formulaciones distintas se traducen a una sola competencia ESCO: procesar reservas.">
+        <svg class="wires" aria-hidden="true"></svg>
+        <div class="says">
+          <div class="say" style="--d:0" data-say>
+            <p>La oferta dice:</p>
+            <blockquote>«gestión de <mark>reservas</mark>»</blockquote>
+          </div>
+          <div class="say" style="--d:1" data-say>
+            <p>El joven dice:</p>
+            <blockquote>«atendía las <mark>reservas</mark> por teléfono»</blockquote>
+          </div>
+          <div class="say" style="--d:2" data-say>
+            <p>El plan de estudios dice:</p>
+            <blockquote>«tramitación de <mark>reservas</mark>»</blockquote>
+          </div>
+        </div>
+        <div class="term" data-term>
+          <p>ESCO</p>
+          <p>procesar reservas</p>
+        </div>
+      </figure>
+
+      <ul class="figures">
+        <li class="rise" style="--d:0"><strong>3039</strong> <span>ocupaciones</span></li>
+        <li class="rise" style="--d:1"><strong>13 939</strong> <span>competencias</span></li>
+        <li class="rise" style="--d:2"><strong>28</strong> <span>idiomas</span></li>
+      </ul>
+      <p class="source">ESCO, Comisión Europea.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Se conecta -->
+  <section class="dark conecta" id="se-conecta" aria-labelledby="t-conecta">
+    <div class="wrap">
+      <h2 id="t-conecta" tabindex="-1" class="display sec-h">Del puesto de hoy al siguiente escalón.</h2>
+      <p class="lead">RADAR <span class="does">compara competencias</span>, no palabras clave. Para cada persona tiene en cuenta cinco factores.</p>
+      <ul class="criteria">
+        <li class="rise" style="--d:0">Competencias</li>
+        <li class="rise" style="--d:1">Intereses</li>
+        <li class="rise" style="--d:2">Trayecto en guagua</li>
+        <li class="rise" style="--d:3">Condiciones</li>
+        <li class="rise" style="--d:4">Nivel del puesto</li>
+      </ul>
+
+      <figure class="flow path" data-flow="path" aria-label="El camino de recepcionista de alojamientos turísticos a gestor/a de precios (revenue): la base que ya tiene, los pasos que aprende y el siguiente escalón.">
+        <svg class="wires" aria-hidden="true"></svg>
+
+        <div class="step s0" style="--i:0; --o:0" data-stop="0">
+          <p class="tag">Hoy</p>
+          <h3>recepcionista de alojamientos turísticos</h3>
+        </div>
+
+        <div class="step has s1" style="--i:1; --o:1" data-stop="1">
+          <p class="tag">La base ya está</p>
+          <ul class="parts">
+            <li>
+              <h4>Su puesto de hoy</h4>
+              <p>recepcionista y gestor/a de precios ya comparten en ESCO 3 competencias esenciales. Lo que hace hoy ya cuenta para el siguiente escalón.</p>
+            </li>
+            <li>
+              <h4>Su formación</h4>
+              <p>RADAR suma las competencias de su FP, su Grado, sus cursos y sus idiomas.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step learn s2" style="--i:2; --o:2" data-stop="2">
+          <p class="tag">Paso a paso</p>
+          <p class="intro">Lo que todavía no cubren ni el puesto ni la formación, RADAR lo ordena en pasos concretos. Los primeros:</p>
+          <ol class="learns">
+            <li><h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V13c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.3"/><path d="M21 6.5V11"/></svg>analizar datos</h4></li>
+            <li><h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V13c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.3"/><path d="M21 6.5V11"/></svg>pronosticar la demanda de ocupación</h4></li>
+            <li><h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V13c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.3"/><path d="M21 6.5V11"/></svg>analizar patrones de reservas</h4></li>
+          </ol>
+          <p class="legend"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V13c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.3"/><path d="M21 6.5V11"/></svg>Cada paso, con el curso de la isla que lo enseña.</p>
+        </div>
+
+        <div class="step goal s3" style="--i:3; --o:3" data-stop="3">
+          <p class="tag">Siguiente escalón</p>
+          <h3>gestor/a de precios (revenue)</h3>
+          <p class="trip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.3" r="0.6"/><circle cx="16" cy="14.3" r="0.6"/></svg>el trayecto real en guagua, a la hora del turno</p>
+        </div>
+      </figure>
+
+      <p class="closing rise">Cada propuesta muestra su porqué: las competencias que la persona ya tiene y las que va a aprender. <strong>La decisión es siempre suya.</strong></p>
+      <p class="bridge rise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Ese mismo dato, sumado al de muchos jóvenes, muestra a la ULL y a la FP dónde ampliar su oferta formativa.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Vuelve -->
+  <section class="vuelve" id="vuelve" aria-labelledby="t-vuelve">
+    <div class="terrace-edge up" aria-hidden="true"><i style="--i:4"></i><i style="--i:3"></i><i style="--i:2"></i><i style="--i:1"></i></div>
+    <div class="wrap">
+      <h2 id="t-vuelve" tabindex="-1" class="display sec-h">Los datos <span class="does">vuelven</span> a la formación. Y la mejoran.</h2>
+      <p class="lead">Sumados, los caminos de muchos jóvenes son una señal de grupo: tendencias de muchos, nunca una persona. La ULL y la FP la reciben cada trimestre y deciden con ella qué mejora llega primero.</p>
+
+      <figure class="flow cycle" data-flow="cycle" aria-label="Un círculo cerrado de cuatro estaciones: caminos de hoy, señal de grupo, la formación actúa, la siguiente promoción; y de nuevo a los caminos de hoy.">
+        <svg class="wires" aria-hidden="true"></svg>
+        <div class="station c1" style="--o:0" data-st>
+          <h3>Caminos de hoy</h3>
+          <p>qué competencia aprende cada joven, paso a paso, visible en RADAR</p>
+        </div>
+        <div class="station c2" style="--o:1" data-st>
+          <h3>Señal de grupo</h3>
+          <p>anónima, agregada, cada trimestre</p>
+        </div>
+        <div class="station acts c3" style="--o:2" data-st>
+          <h3>La formación actúa</h3>
+          <p>un curso corto nuevo · un módulo de FP ajustado · un plan de estudios con datos de la isla</p>
+        </div>
+        <div class="station c4" style="--o:3" data-st>
+          <h3>La siguiente promoción</h3>
+          <p>llega con un curso mejor y un plan mejor</p>
+        </div>
+      </figure>
+
+      <ul class="signals" aria-label="Cuatro señales de grupo">
+        <li>
+          <h3>Competencias más demandadas</h3>
+          <p>qué piden las empresas y cuántos jóvenes ya lo tienen</p>
+        </li>
+        <li>
+          <h3>Escalones</h3>
+          <p>en qué escalón de la carrera se concentra más gente</p>
+        </li>
+        <li>
+          <h3>Cursos que funcionan</h3>
+          <p>qué formación lleva más rápido al siguiente escalón</p>
+        </li>
+        <li>
+          <h3>Permanencia</h3>
+          <p>cuántos jóvenes siguen en el turismo y en la isla</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · Qué recibe cada uno -->
+  <section class="recibe" id="resultados" aria-labelledby="t-recibe">
+    <div class="wrap">
+      <h2 id="t-recibe" class="display sec-h rise">Un sistema, cuatro resultados.</h2>
+      <div class="gains">
+        <article class="gain rise" style="--d:1">
+          <h3>El joven</h3>
+          <p>Su puesto de hoy, su siguiente escalón, la competencia que va a aprender y el curso que la enseña cerca de casa. RADAR lo acompaña en toda su carrera.</p>
+        </article>
+        <article class="gain rise" style="--d:2">
+          <h3>La empresa</h3>
+          <p>Candidatos que encajan por competencias y sus propios escalones de carrera, visibles. En Tenerife, <span class="big">8 de cada 10</span> empresas turísticas tienen menos de 10 empleados. A ellas RADAR les hace el trabajo de un departamento de RR. HH.</p>
+        </article>
+        <article class="gain ull wide rise" style="--d:3">
+          <h3>La ULL y la FP</h3>
+          <p>Datos reales de la isla para mejorar su formación, a tres velocidades.</p>
+          <ol class="speeds">
+            <li class="speed" style="--i:1">
+              <span class="bar" aria-hidden="true"></span>
+              <div class="txt"><h4>En meses</h4><p>un curso corto o una microcredencial. <span>En mayo de 2026 la ULL aprobó 12 microcredenciales propuestas por Ashotel.</span></p></div>
+            </li>
+            <li class="speed" style="--i:2">
+              <span class="bar" aria-hidden="true"></span>
+              <div class="txt"><h4>En un curso escolar</h4><p>un módulo optativo de FP.</p></div>
+            </li>
+            <li class="speed" style="--i:3">
+              <span class="bar" aria-hidden="true"></span>
+              <div class="txt"><h4>En cada revisión del plan de estudios del Grado en Turismo</h4><p>evidencia propia de la isla.</p></div>
+            </li>
+          </ol>
+        </article>
+        <article class="gain wide rise" style="--d:4">
+          <h3>Turismo de Tenerife</h3>
+          <p>Datos propios y continuos sobre la pregunta que planteó en el Reto 2. Cada trimestre ve cuántos jóvenes eligen el turismo, qué camino siguen y dónde crecen.</p>
+        </article>
+      </div>
+      <p class="source">Fuentes: ISTAC, octubre de 2026 · Universidad de La Laguna, 6 de mayo de 2026.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Base -->
+  <section class="basesec" id="base" aria-labelledby="t-base">
+    <div class="wrap">
+      <h2 id="t-base" class="display sec-h rise">Construido sobre estándares europeos y datos públicos.</h2>
+      <ul class="pieces">
+        <li class="rise" style="--d:0"><strong>ESCO</strong> <span>Comisión Europea</span></li>
+        <li class="rise" style="--d:1"><strong>Horarios de TITSA</strong> <span>datos abiertos del Cabildo de Tenerife</span></li>
+        <li class="rise" style="--d:2"><strong>Títulos oficiales de FP y Grado</strong> <span>competencias publicadas en el BOE y en las memorias de verificación</span></li>
+        <li class="rise" style="--d:3"><strong>El método que usa Europa</strong> <span>El Cedefop analiza las ofertas de empleo con ESCO cuatro veces al año</span></li>
+      </ul>
+      <p class="reach rise">Lo que nace en Tenerife se entiende en las demás islas y en Europa.</p>
+    </div>
+    <div class="terrace-edge" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+  </section>
+
+  <!-- 8 · Cierre -->
+  <section class="dark cierre" id="reunion" aria-labelledby="t-cierre">
+    <div class="wrap">
+      <div class="cierre-grid">
+      <div>
+      <h2 id="t-cierre" class="display sec-h">El siguiente paso: <span class="does">una reunión.</span></h2>
+      <p class="lead">Vemos juntos con qué jóvenes, qué empresas y qué centro de formación arranca RADAR en Tenerife.</p>
+      </div>
+      <div class="cierre-act">
+      <a class="cta" href="mailto:simon.bodenhagen@gmail.com?subject=RADAR%20%C2%B7%20reuni%C3%B3n&amp;body=Hola%2C%20Simon%3A%0A%0ALe%20propongo%20estas%20fechas%20para%20la%20reuni%C3%B3n%20sobre%20RADAR%3A%0A%0A%E2%80%93%20%0A%E2%80%93%20%0A%0AUn%20saludo%2C%0A">Proponer una fecha <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="mail">O escriba a <a href="mailto:simon.bodenhagen@gmail.com">simon.bodenhagen@gmail.com</a></p>
+      <p class="sender"><strong>Simon, equipo RADAR</strong> · Proyecto ganador del Reto 2 de la Next Gen Challenge, 13 de noviembre de 2026</p>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const wide = matchMedia('(min-width: 60rem)');
+  const widePath = matchMedia('(min-width: 64rem)'); // matches the staircase breakpoint in CSS
+
+  function el(name, attrs) {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  // Layout rect of a node relative to its flow figure. Offsets ignore the reveal
+  // transforms, so wires land on the resting position even mid-animation.
+  function box(node, fig) {
+    let l = 0, t = 0, n = node;
+    while (n && n !== fig) { l += n.offsetLeft; t += n.offsetTop; n = n.offsetParent; }
+    if (n !== fig) { // figure is not an offsetParent: fall back to measured rects
+      const r = node.getBoundingClientRect(), o = fig.getBoundingClientRect();
+      l = r.left - o.left; t = r.top - o.top;
+    }
+    const w = node.offsetWidth, h = node.offsetHeight;
+    return { l, t, r: l + w, b: t + h, cx: l + w / 2, cy: t + h / 2 };
+  }
+  function path(svg, d, cls, i) {
+    const p = el('path', { d, class: cls, pathLength: 1 });
+    p.style.setProperty('--d', i);
+    svg.append(p);
+  }
+  function dot(svg, x, y, r, cls, i) {
+    const c = el('circle', { cx: x, cy: y, r, class: cls || '' });
+    c.style.setProperty('--d', i);
+    svg.append(c);
+  }
+  // Arrowhead at (x, y) pointing along angle a (radians).
+  function arrow(svg, x, y, a, cls, i) {
+    const s = 13, w = 8, ux = Math.cos(a), uy = Math.sin(a);
+    const bx = x - ux * s, by = y - uy * s;
+    path(svg, `M${bx - uy * w},${by + ux * w} L${x},${y} L${bx + uy * w},${by - ux * w}`, cls, i);
+  }
+  const R = 14;
+
+  const draw = {
+    system(fig, svg) {
+      const core = box(fig.querySelector('[data-core]'), fig);
+      const srcs = [...fig.querySelectorAll('[data-src]')].map(n => box(n, fig));
+      const outs = [...fig.querySelectorAll('[data-out]')].map(n => box(n, fig));
+      if (wide.matches) {
+        srcs.forEach((s, i) => {
+          const ex = core.l, ey = core.cy + (i - 1.5) * 18, mx = (s.r + ex) / 2;
+          path(svg, `M${s.r},${s.cy} C${mx},${s.cy} ${mx},${ey} ${ex},${ey}`, 'in', i);
+        });
+        outs.forEach((t, i) => {
+          const sx = core.r, sy = core.cy + (i - 1.5) * 18, mx = (sx + t.l) / 2;
+          path(svg, `M${sx},${sy} C${mx},${sy} ${mx},${t.cy} ${t.l},${t.cy}`, 'out', i + 4);
+          dot(svg, t.l, t.cy, 4.5, '', i + 4);
+        });
+      } else {
+        const tx = core.cx;
+        srcs.forEach((s, i) => {
+          const left = s.cx < tx, ex = left ? s.r : s.l, k = left ? -R : R;
+          path(svg, `M${ex},${s.cy} H${tx + k} Q${tx},${s.cy} ${tx},${s.cy + R} V${core.t}`, 'in', i);
+        });
+        const bx = Math.max(core.l + 34, Math.min(...outs.map(t => t.l)) * 0.45);
+        outs.forEach((t, i) => {
+          path(svg, `M${bx},${core.b} V${t.cy - R} Q${bx},${t.cy} ${bx + R},${t.cy} H${t.l}`, 'out', i + 4);
+          dot(svg, t.l, t.cy, 4.5, '', i + 4);
+        });
+      }
+    },
+    converge(fig, svg) {
+      const term = box(fig.querySelector('[data-term]'), fig);
+      const says = [...fig.querySelectorAll('[data-say]')].map(n => box(n, fig));
+      if (wide.matches) {
+        says.forEach((s, i) => {
+          const mx = (s.r + term.l) / 2;
+          path(svg, `M${s.r},${s.cy} C${mx},${s.cy} ${mx},${term.cy} ${term.l},${term.cy}`, 'out', i);
+          dot(svg, s.r, s.cy, 4.5, '', i);
+        });
+      } else {
+        const right = Math.max(...says.map(s => s.r));
+        const x = right + (term.r - right) * 0.5;
+        says.forEach((s, i) => {
+          path(svg, `M${s.r},${s.cy} H${x - R} Q${x},${s.cy} ${x},${s.cy + R} V${term.t}`, 'out', i);
+          dot(svg, s.r, s.cy, 4.5, '', i);
+        });
+      }
+    },
+    path(fig, svg) {
+      const stops = [...fig.querySelectorAll('[data-stop]')]
+        .sort((a, b) => a.dataset.stop - b.dataset.stop).map(n => box(n, fig));
+      if (widePath.matches) {
+        // A staircase along the ledges, left to right: today, the footing, the steps, the next position.
+        let d = `M${stops[0].l + 1},${stops[0].t + 1.5}`;
+        stops.forEach((s, i) => { d += ` H${s.r}`; if (stops[i + 1]) d += ` V${stops[i + 1].t + 1.5}`; });
+        path(svg, d, 'rail', 0);
+        stops.forEach((s, i) => dot(svg, i === 0 ? s.l + 6 : s.l, s.t + 1.5, i === 0 ? 6 : 5.5, i === 0 ? 'hollow' : '', i));
+      } else {
+        // Portrait: one rail, top to bottom, in the same order.
+        const x = 12, y = s => s.t + 22;
+        path(svg, `M${x},${y(stops[0])} V${y(stops[stops.length - 1])}`, 'rail', 0);
+        stops.forEach((s, i) => dot(svg, x, y(s), i === 0 ? 6 : 5.5, i === 0 ? 'hollow' : '', i));
+      }
+    },
+    cycle(fig, svg) {
+      const st = [...fig.querySelectorAll('[data-st]')].map(n => box(n, fig));
+      if (wide.matches) {
+        // A closed ring through the four stations, clockwise from the top.
+        const cx = st[0].cx, cy = st[1].cy;
+        const rx = st[1].cx - cx, ry = cy - st[0].cy;
+        const P = deg => { const a = deg * Math.PI / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; };
+        [-90, 0, 90, 180].forEach((a0, i) => {
+          const [x0, y0] = P(a0), [x1, y1] = P(a0 + 90), back = i === 3;
+          path(svg, `M${x0},${y0} A${rx},${ry} 0 0 1 ${x1},${y1}`, back ? 'back' : 'in', i);
+          const m = (a0 + 45) * Math.PI / 180, [mx, my] = P(a0 + 45);
+          arrow(svg, mx, my, Math.atan2(ry * Math.cos(m), -rx * Math.sin(m)), back ? 'back' : 'in', i);
+        });
+      } else {
+        // Portrait: down through the stations, then a visible return line back to the first.
+        const x = 40, xb = 10, y = s => s.t + 26, yb = st[0].t + 14;
+        const first = y(st[0]), last = y(st[st.length - 1]);
+        path(svg, `M${x},${first} V${last}`, 'in', 0);
+        st.slice(0, -1).forEach((s, i) => { const yy = (y(s) + y(st[i + 1])) / 2; arrow(svg, x, yy + 5, Math.PI / 2, 'in', i); });
+        // the return enters the first card above its rail dot, so it reads as the way back in
+        path(svg, `M${x},${last} H${xb + R} Q${xb},${last} ${xb},${last - R} V${yb + R} Q${xb},${yb} ${xb + R},${yb} H${st[0].l - 3}`, 'back', 4);
+        arrow(svg, st[0].l - 2, yb, 0, 'back', 4);
+        st.forEach((s, i) => dot(svg, x, y(s), 5.5, '', i));
+      }
+    }
+  };
+
+  const flows = [...document.querySelectorAll('[data-flow]')];
+  function render(fig) {
+    const svg = fig.querySelector('.wires');
+    const o = fig.getBoundingClientRect();
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
+    draw[fig.dataset.flow](fig, svg);
+  }
+  const ro = new ResizeObserver(entries => entries.forEach(e => render(e.target)));
+  flows.forEach(f => ro.observe(f));
+  document.fonts && document.fonts.ready.then(() => flows.forEach(render));
+
+  // Reveal each block once as it comes into view.
+  const targets = document.querySelectorAll('.rise, [data-flow], .terrace-edge, .speeds');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+    targets.forEach(t => io.observe(t));
+  } else {
+    targets.forEach(t => t.classList.add('is-in'));
+  }
+})();
+</script>
+</body>
+</html>
