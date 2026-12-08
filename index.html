@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hedzEzSe0Uirf8B3Q1HhA/ZoYHccXj+pbo9WVtnIusM=' 'sha256-yhqraP45dytNIukc8QhQSSdFax35Vr1AfFQWupgUaHk='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hedzEzSe0Uirf8B3Q1HhA/ZoYHccXj+pbo9WVtnIusM=' 'sha256-yhqraP45dytNIukc8QhQSSdFax35Vr1AfFQWupgUaHk='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RADAR · Competencias y turismo en Tenerife</title>
@@ -209,6 +209,17 @@ section .lead { margin-top: 1.25rem; max-width: 44ch; }
 @media (min-width: 40rem) {
   .stations > * { font-size: 1.25rem; min-height: 5.5rem; padding: 0.9rem 1rem 0.85rem; }
 }
+
+/* ---------- video ---------- */
+.video-sec { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem); border-top: 1px solid var(--rule); }
+.video-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 1.25rem; }
+.video-head h2 { font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); }
+.video-head a { font-size: 0.9375rem; font-weight: 600; color: var(--green); text-underline-offset: 0.2em; }
+.video-frame {
+  position: relative; width: 100%; max-width: 56rem; aspect-ratio: 16 / 9;
+  border-radius: 1rem; overflow: hidden; border: 1.5px solid var(--ink); background: var(--basalt);
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ---------- 2 · entra ---------- */
 .entra { padding-block: clamp(4rem, 2.5rem + 5vw, 7rem) 0; border-top: 1px solid var(--rule); }
@@ -617,6 +628,19 @@ html:not(.js) .cycle::after { content: ""; position: absolute; left: 0.5rem; wid
         <a href="#t-conecta" style="--i:2">Se conecta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <a href="#t-vuelve" style="--i:3">Vuelve <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </nav>
+    </div>
+  </section>
+
+  <!-- Vídeo -->
+  <section class="video-sec" id="video" aria-labelledby="t-video">
+    <div class="wrap">
+      <div class="video-head">
+        <h2 id="t-video" class="display">RADAR en 7 minutos.</h2>
+        <a href="https://youtu.be/6InazNJ_GOM" target="_blank" rel="noopener">Abrir en YouTube ↗</a>
+      </div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/6InazNJ_GOM?rel=0" title="RADAR — Talento joven para el turismo de Tenerife" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 
